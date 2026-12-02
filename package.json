@@ -1,0 +1,10 @@
+{
+  "name": "service-health-briefing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A ten-minute service operations briefing built from daily usage data.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

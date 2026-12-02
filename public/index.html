@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service health briefing</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">OPERATIONS / MORNING BRIEFING</p><h1>Service health, at a glance.</h1></div>
+        <div class="status"><span></span>Data refreshed from 30-day usage log</div>
+      </header>
+
+      <section class="filters" aria-label="Filters">
+        <label>Service<select id="service"><option value="all">All services</option></select></label>
+        <label>From<input id="start" type="date" /></label>
+        <label>To<input id="end" type="date" /></label>
+        <label class="search">Search services or regions<input id="query" type="search" placeholder="e.g. search or eu-west" /></label>
+        <button id="clear" type="button">Reset</button>
+      </section>
+
+      <section id="empty" class="empty" hidden>No usage records match these filters.</section>
+      <section id="content">
+        <section class="metrics" aria-label="Key metrics">
+          <article><p>Traffic</p><strong id="requests">—</strong><small>requests in selected period</small></article>
+          <article><p>Error rate</p><strong id="error-rate">—</strong><small id="errors">— errors</small></article>
+          <article><p>Average p95 latency</p><strong id="latency">—</strong><small>missing readings excluded</small></article>
+          <article><p>Run cost</p><strong id="cost">—</strong><small>estimated usage cost</small></article>
+        </section>
+
+        <section id="insight" class="insight" hidden></section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">ATTENTION ORDER</p><h2>Which service needs a look?</h2></div><p>Ranked by weighted error rate</p></div>
+          <div class="table-wrap"><table><thead><tr><th>Service</th><th>Region</th><th>Requests</th><th>Error rate</th><th>Avg p95</th><th>Cost</th><th>Trend</th></tr></thead><tbody id="services"></tbody></table></div>
+        </section>
+
+        <section class="panel trend-panel">
+          <div class="panel-heading"><div><p class="eyebrow">DAILY SIGNAL</p><h2>Error rate over time</h2></div><p id="date-range"></p></div>
+          <div id="chart" class="chart" aria-label="Daily error rate chart"></div>
+        </section>
+      </section>
+
+      <footer><span id="quality">Preparing data-quality notes…</span><span>Read <a href="/README.md">implementation notes</a></span></footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
